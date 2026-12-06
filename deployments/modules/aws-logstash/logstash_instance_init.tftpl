@@ -72,9 +72,23 @@ chmod 600 /logstash/certs/server.key
 # started below from the SAME rendered command as plaintext mode, so image and
 # env cannot diverge between TLS and non-TLS deployments. The security group
 # only opens the TLS port in this mode.
+# A private ECR image (<account>.dkr.ecr.<region>.amazonaws.com/...) needs a
+# registry login first; the instance role has ECR read-only access.
+ecr_login() {
+  local registry region
+  registry=$(echo "$1" | cut -d/ -f1)
+  case "$registry" in
+    *.dkr.ecr.*.amazonaws.com) ;;
+    *) return 0 ;;
+  esac
+  region=$(echo "$registry" | cut -d. -f4)
+  aws ecr get-login-password --region "$region" | docker login --username AWS --password-stdin "$registry"
+}
+retry ecr_login "${tls_sidecar_image}"
 docker run -d --restart=always --name stunnel --network host \
   -v /logstash/certs:/etc/stunnel/certs:ro \
   -e TLS_PORT=${tls_port} \
+  -e TLS_VERIFY=${tls_verify} \
   -e LOGSTASH_HOST=127.0.0.1 \
   -e LOGSTASH_PORT=${syslog_port} \
   ${tls_sidecar_image}

@@ -1,0 +1,112 @@
+{
+  "avx": {
+    "min": "10.2"
+  },
+  "case": "tls-l7-classical-no-h2",
+  "input": "<153>Dec  6 18:01:14 GW-app-spoke-198.51.100.20-sink traffic_server[5141]: {\"priority\":\"LOG_ALERT\",\"action\":\"Permit\",\"reason\":\"POLICY\",\"src\":\"10.20.1.70\",\"src_port\":40211,\"dest\":\"52.219.100.12\",\"dest_port\":443,\"enforced\":true,\"stage\":\"SNI\",\"sni_hostname\":\"s3.us-east-2.amazonaws.com\",\"decided_by\":\"1b513efd-dcb0-4bb5-8ea7-a43b482cad7a\",\"proto\":\"TCP\",\"session_start\":1796580072165851922,\"session_stage\":\"start\",\"session_id\":\"7d1e2a40-1c55-4f0e-9a41-0b6a2f3e5c11\",\"client_versions\":[\"0x0304\",\"0x0303\"],\"client_ciphers\":[\"0x1301\",\"0x1302\",\"0x1303\",\"0xc02f\",\"0x0035\"],\"client_key_share_groups\":[\"0x001d\"],\"client_supported_groups\":[\"0x001d\",\"0x0017\",\"0x0018\"],\"client_signature_algorithms\":[\"0x0804\",\"0x0403\"],\"client_alpns\":[\"http/1.1\"],\"client_sni\":\"s3.us-east-2.amazonaws.com\",\"client_ja4_fingerprint\":\"t13d0512h1_0a2b3c4d5e6f_1a2b3c4d5e6f\",\"client_ech_present\":false,\"timestamp\":1796580074}",
+  "requests": [
+    {
+      "auth_scheme": "",
+      "content_type": "application/json",
+      "events": [
+        {
+          "@timestamp": "YYYY-12-06T18:01:14.000Z",
+          "action": "Permit",
+          "aviatrix": {
+            "tls": {
+              "client": {
+                "codes": {
+                  "ciphers": [
+                    "0x1301",
+                    "0x1302",
+                    "0x1303",
+                    "0xc02f",
+                    "0x0035"
+                  ],
+                  "key_share_groups": [
+                    "0x001d"
+                  ],
+                  "signature_algorithms": [
+                    "0x0804",
+                    "0x0403"
+                  ],
+                  "supported_groups": [
+                    "0x001d",
+                    "0x0017",
+                    "0x0018"
+                  ],
+                  "versions": [
+                    "0x0304",
+                    "0x0303"
+                  ]
+                }
+              },
+              "max_version": "TLSv1.3",
+              "offers_legacy": false,
+              "parse_confidence": "high",
+              "posture": "classical",
+              "pqc": "none",
+              "source": "l7",
+              "weak_cipher": false
+            }
+          },
+          "dst_ip": "52.219.100.12",
+          "dst_port": 443,
+          "enforced": true,
+          "gw_hostname": "app-spoke",
+          "message": "<153>Dec  6 18:01:14 GW-app-spoke-198.51.100.20-sink traffic_server[5141]: {\"priority\":\"LOG_ALERT\",\"action\":\"Permit\",\"reason\":\"POLICY\",\"src\":\"10.20.1.70\",\"src_port\":40211,\"dest\":\"52.219.100.12\",\"dest_port\":443,\"enforced\":true,\"stage\":\"SNI\",\"sni_hostname\":\"s3.us-east-2.amazonaws.com\",\"decided_by\":\"1b513efd-dcb0-4bb5-8ea7-a43b482cad7a\",\"proto\":\"TCP\",\"session_start\":1796580072165851922,\"session_stage\":\"start\",\"session_id\":\"7d1e2a40-1c55-4f0e-9a41-0b6a2f3e5c11\",\"client_versions\":[\"0x0304\",\"0x0303\"],\"client_ciphers\":[\"0x1301\",\"0x1302\",\"0x1303\",\"0xc02f\",\"0x0035\"],\"client_key_share_groups\":[\"0x001d\"],\"client_supported_groups\":[\"0x001d\",\"0x0017\",\"0x0018\"],\"client_signature_algorithms\":[\"0x0804\",\"0x0403\"],\"client_alpns\":[\"http/1.1\"],\"client_sni\":\"s3.us-east-2.amazonaws.com\",\"client_ja4_fingerprint\":\"t13d0512h1_0a2b3c4d5e6f_1a2b3c4d5e6f\",\"client_ech_present\":false,\"timestamp\":1796580074}",
+          "mitm_priority": "LOG_ALERT",
+          "mitm_reason": "POLICY",
+          "mitm_session_id": "7d1e2a40-1c55-4f0e-9a41-0b6a2f3e5c11",
+          "mitm_session_stage": "start",
+          "mitm_sni_hostname": "s3.us-east-2.amazonaws.com",
+          "mitm_stage": "SNI",
+          "proto": "TCP",
+          "src_ip": "10.20.1.70",
+          "src_port": 40211,
+          "syslog_pri": "153",
+          "tags": [
+            "mitm",
+            "tls"
+          ],
+          "tls": {
+            "client": {
+              "alpn": [
+                "http/1.1"
+              ],
+              "ech_present": false,
+              "ja4": "t13d0512h1_0a2b3c4d5e6f_1a2b3c4d5e6f",
+              "key_share_groups": [
+                "x25519"
+              ],
+              "server_name": "s3.us-east-2.amazonaws.com",
+              "signature_algorithms": [
+                "rsa_pss_rsae_sha256",
+                "ecdsa_secp256r1_sha256"
+              ],
+              "supported_ciphers": [
+                "TLS_AES_128_GCM_SHA256",
+                "TLS_AES_256_GCM_SHA384",
+                "TLS_CHACHA20_POLY1305_SHA256",
+                "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+                "TLS_RSA_WITH_AES_256_CBC_SHA"
+              ],
+              "supported_groups": [
+                "x25519",
+                "secp256r1",
+                "secp384r1"
+              ],
+              "supported_versions": [
+                "TLSv1.3",
+                "TLSv1.2"
+              ]
+            }
+          },
+          "unix_time": "YYYY-12-06T18:01:14.000Z (epoch)",
+          "uuid": "1b513efd-dcb0-4bb5-8ea7-a43b482cad7a"
+        }
+      ],
+      "path": "/parsed"
+    }
+  ]
+}

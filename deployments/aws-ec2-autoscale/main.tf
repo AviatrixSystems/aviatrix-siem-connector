@@ -44,9 +44,10 @@ module "logstash" {
   tls_port    = var.tls_port
   # The version ARN (not the bare secret ARN) makes the launch template wait
   # until the cert bundle has a value, so instances never boot before it.
-  tls_secret_arn    = var.tls_enabled ? module.tls[0].secret_version_arn : ""
-  tls_sidecar_image = var.tls_sidecar_image
-  aws_region        = var.aws_region
+  tls_secret_arn          = var.tls_enabled ? module.tls[0].secret_version_arn : ""
+  tls_sidecar_image       = var.tls_sidecar_image
+  tls_require_client_cert = var.tls_require_client_cert
+  aws_region              = var.aws_region
 }
 
 locals {

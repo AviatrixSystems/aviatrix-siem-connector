@@ -84,6 +84,7 @@ Filters are processed in numerical order by filename:
 | `16-tunnel-status.conf` | Tunnel state changes |
 | `17-cpu-cores-parse.conf` | CPU cores protobuf text → structured JSON |
 | `18-vpn-session.conf` | VPN session connect/disconnect |
+| `19-tls-clienthello.conf` | TLS ClientHello fields (10.2+, L4 `SESSION_EVENT=3` and L7 `client_*`) → ECS/OTel `tls.client.*` + `aviatrix.tls.*` posture; IANA tables from `scripts/gen-tls-iana-names.py` |
 | `90-timestamp.conf` | `date` → `@timestamp` (zone from `SYSLOG_TIMEZONE`, default UTC), sets `unix_time` |
 | `94-save-raw-net-rates.conf` | Copies raw net-rate strings to `[@metadata]` before conversion |
 | `95-field-conversion.conf` | Type conversions (net rates → float bytes/s) |

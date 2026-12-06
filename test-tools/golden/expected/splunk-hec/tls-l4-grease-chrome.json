@@ -1,0 +1,111 @@
+{
+  "avx": {
+    "min": "10.2"
+  },
+  "case": "tls-l4-grease-chrome",
+  "input": "<158>Dec  6 18:01:17 GW-app-spoke-198.51.100.20-sink /usr/local/bin/avx-gw-state-sync 2026/12/06 18:01:17 AviatrixGwMicrosegPacket: POLICY=5f0c2a9e-7d41-4c1b-9a3e-2b8f6d1e4a70 SRC_MAC=02:11:22:33:44:55 DST_MAC=02:66:77:88:99:aa IP_SZ=60 SRC_IP=10.20.1.50 DST_IP=203.0.113.80 PROTO=TCP SRC_PORT=52001 DST_PORT=443 DATA=0x ACT=PERMIT ENFORCED=false SESSION_START=2026-12-06T18:01:17.104512337Z SESSION_ID=9134502218874411177 SESSION_EVENT=3 SESSION_END_REASON=0 SESSION_PKT_CNT=0 SESSION_BYTE_CNT=0 SESSION_DUR=0 EGRESS_PATH=EGRESS_PATH_DEFAULT CLIENT_VERSIONS=[0x3a3a,0x0304,0x0303] CLIENT_CIPHERS=[0x8a8a,0x1301,0x1302,0x1303] CLIENT_SUPPORTED_GROUPS=[0xdada,0x11ec,0x001d,0x0017] CLIENT_KEY_SHARE_GROUPS=[0xdada,0x11ec,0x001d] CLIENT_SIGNATURE_ALGORITHMS=[0x0403,0x0804,0x0401] CLIENT_ALPNS=\"h2,http/1.1\" CLIENT_SNI=\"caf\\u00e9.example.com\"",
+  "requests": [
+    {
+      "auth_scheme": "Splunk",
+      "content_type": "application/json",
+      "events": [
+        {
+          "event": {
+            "action": "PERMIT",
+            "aviatrix": {
+              "tls": {
+                "client": {
+                  "codes": {
+                    "ciphers": [
+                      "0x1301",
+                      "0x1302",
+                      "0x1303"
+                    ],
+                    "key_share_groups": [
+                      "0x11ec",
+                      "0x001d"
+                    ],
+                    "signature_algorithms": [
+                      "0x0403",
+                      "0x0804",
+                      "0x0401"
+                    ],
+                    "supported_groups": [
+                      "0x11ec",
+                      "0x001d",
+                      "0x0017"
+                    ],
+                    "versions": [
+                      "0x0304",
+                      "0x0303"
+                    ]
+                  }
+                },
+                "max_version": "TLSv1.3",
+                "offers_legacy": false,
+                "parse_confidence": "high",
+                "posture": "pqc_ready",
+                "pqc": "keyshare",
+                "source": "l4",
+                "weak_cipher": false
+              }
+            },
+            "dst_ip": "203.0.113.80",
+            "dst_mac": "02:66:77:88:99:aa",
+            "dst_port": 443,
+            "egress_path": "EGRESS_PATH_DEFAULT",
+            "enforced": false,
+            "gw_ip": "198.51.100.20",
+            "proto": "TCP",
+            "session_event": "3",
+            "session_event_type": "TLS",
+            "session_id": "9134502218874411177",
+            "session_start": "YYYY-12-06T18:01:17.104512337Z",
+            "src_ip": "10.20.1.50",
+            "src_mac": "02:11:22:33:44:55",
+            "src_port": 52001,
+            "syslog": "<158>Dec  6 18:01:17 GW-app-spoke-198.51.100.20-sink /usr/local/bin/avx-gw-state-sync 2026/12/06 18:01:17 AviatrixGwMicrosegPacket: POLICY=5f0c2a9e-7d41-4c1b-9a3e-2b8f6d1e4a70 SRC_MAC=02:11:22:33:44:55 DST_MAC=02:66:77:88:99:aa IP_SZ=60 SRC_IP=10.20.1.50 DST_IP=203.0.113.80 PROTO=TCP SRC_PORT=52001 DST_PORT=443 DATA=0x ACT=PERMIT ENFORCED=false SESSION_START=2026-12-06T18:01:17.104512337Z SESSION_ID=9134502218874411177 SESSION_EVENT=3 SESSION_END_REASON=0 SESSION_PKT_CNT=0 SESSION_BYTE_CNT=0 SESSION_DUR=0 EGRESS_PATH=EGRESS_PATH_DEFAULT CLIENT_VERSIONS=[0x3a3a,0x0304,0x0303] CLIENT_CIPHERS=[0x8a8a,0x1301,0x1302,0x1303] CLIENT_SUPPORTED_GROUPS=[0xdada,0x11ec,0x001d,0x0017] CLIENT_KEY_SHARE_GROUPS=[0xdada,0x11ec,0x001d] CLIENT_SIGNATURE_ALGORITHMS=[0x0403,0x0804,0x0401] CLIENT_ALPNS=\"h2,http/1.1\" CLIENT_SNI=\"caf\\u00e9.example.com\"",
+            "timestamp": "YYYY-12-06T18:01:17.000Z (epoch)",
+            "tls": {
+              "client": {
+                "alpn": [
+                  "h2",
+                  "http/1.1"
+                ],
+                "key_share_groups": [
+                  "X25519MLKEM768",
+                  "x25519"
+                ],
+                "server_name": "café.example.com",
+                "signature_algorithms": [
+                  "ecdsa_secp256r1_sha256",
+                  "rsa_pss_rsae_sha256",
+                  "rsa_pkcs1_sha256"
+                ],
+                "supported_ciphers": [
+                  "TLS_AES_128_GCM_SHA256",
+                  "TLS_AES_256_GCM_SHA384",
+                  "TLS_CHACHA20_POLY1305_SHA256"
+                ],
+                "supported_groups": [
+                  "X25519MLKEM768",
+                  "x25519",
+                  "secp256r1"
+                ],
+                "supported_versions": [
+                  "TLSv1.3",
+                  "TLSv1.2"
+                ]
+              }
+            },
+            "uuid": "5f0c2a9e-7d41-4c1b-9a3e-2b8f6d1e4a70"
+          },
+          "source": "avx-tls",
+          "sourcetype": "aviatrix:firewall:tls",
+          "time": "YYYY-12-06T18:01:17.000Z (epoch)"
+        }
+      ],
+      "path": "/services/collector/event"
+    }
+  ]
+}
