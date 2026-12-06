@@ -11,6 +11,15 @@ LOGSTASH_HOST="${LOGSTASH_HOST:-127.0.0.1}"
 LOGSTASH_PORT="${LOGSTASH_PORT:-5000}"
 TLS_LISTEN_ADDRESS="${TLS_LISTEN_ADDRESS:-0.0.0.0}"
 TLS_PORT="${TLS_PORT:-6514}"
+# Client-certificate check (stunnel verify): 2 = require a client cert signed
+# by ca.crt (mTLS, default); 0 = server-auth TLS only. Use 0 only with a
+# source-IP allowlist, e.g. for Aviatrix 10.2 gateways where a remote-syslog
+# profile with a client cert breaks rsyslog (AVX-85710).
+TLS_VERIFY="${TLS_VERIFY:-2}"
+case "$TLS_VERIFY" in
+  0|1|2) ;;
+  *) echo "Error: TLS_VERIFY must be 0, 1 or 2 (got: $TLS_VERIFY)" >&2; exit 1 ;;
+esac
 
 # Env mode (ECS: secrets injected as env vars): all three must be set, and the
 # files are rewritten on every start so rotated secrets take effect on restart.
@@ -74,8 +83,12 @@ connect = ${LOGSTASH_HOST}:${LOGSTASH_PORT}
 cert = $CERT_DIR/server.crt
 key = $CERT_DIR/server.key
 CAfile = $CERT_DIR/ca.crt
-verify = 2
+verify = ${TLS_VERIFY}
 EOF
 
-echo "stunnel: listening on ${TLS_LISTEN_ADDRESS}:${TLS_PORT} (mTLS) -> ${LOGSTASH_HOST}:${LOGSTASH_PORT}"
+case "$TLS_VERIFY" in
+  2) MODE="mTLS" ;;
+  *) MODE="server-auth TLS, client cert not required (verify=$TLS_VERIFY)" ;;
+esac
+echo "stunnel: listening on ${TLS_LISTEN_ADDRESS}:${TLS_PORT} ($MODE) -> ${LOGSTASH_HOST}:${LOGSTASH_PORT}"
 exec stunnel /etc/stunnel/stunnel.conf

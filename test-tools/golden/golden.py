@@ -58,6 +58,7 @@ CONFIG_DIR = ROOT / "logstash-configs"
 DEFAULT_CORPUS = [
     ROOT / "test-tools" / "sample-logs" / "test-samples.log",
     ROOT / "test-tools" / "sample-logs" / "edge-cases.log",
+    ROOT / "test-tools" / "sample-logs" / "tls-clienthello.log",
 ]
 LOGSTASH_IMAGE = os.environ.get("LOGSTASH_IMAGE", "docker.elastic.co/logstash/logstash:8.16.2")
 OUTPUTS = ["parsed", "splunk-hec", "dynatrace-logs", "azure-log-ingestion"]

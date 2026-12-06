@@ -169,3 +169,9 @@ variable "tls_sidecar_image" {
   type        = string
   default     = "ghcr.io/aviatrixsystems/siem-connector-tls:latest"
 }
+
+variable "tls_require_client_cert" {
+  description = "Require a client certificate (mTLS). false = server-auth TLS only; pair it with allowed_syslog_cidrs (needed for Aviatrix 10.2 gateways, AVX-85710)"
+  type        = bool
+  default     = true
+}

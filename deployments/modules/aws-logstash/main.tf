@@ -102,6 +102,12 @@ resource "aws_iam_role_policy_attachment" "ssm_core" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
+# Pull private images (e.g. the TLS sidecar) from ECR
+resource "aws_iam_role_policy_attachment" "ecr_read" {
+  role       = aws_iam_role.ec2_s3_access_role.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+}
+
 resource "aws_iam_instance_profile" "default" {
   name = "avxlog-profile-${lower(random_string.random.id)}"
   role = aws_iam_role.ec2_s3_access_role.name
@@ -263,6 +269,7 @@ locals {
     tls_secret_arn     = var.tls_secret_arn
     tls_port           = var.tls_port
     tls_sidecar_image  = var.tls_sidecar_image
+    tls_verify         = var.tls_require_client_cert ? 2 : 0
   })
 }
 

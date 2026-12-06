@@ -1,0 +1,133 @@
+{
+  "avx": {
+    "min": "10.2"
+  },
+  "case": "tls-l7-ech-ja4-pqc",
+  "input": "<153>Nov 30 18:01:12 GW-app-spoke-198.51.100.20-sink traffic_server[5141]: {\"priority\":\"LOG_ALERT\",\"action\":\"Permit\",\"reason\":\"POLICY\",\"src\":\"10.20.1.60\",\"src_port\":52792,\"dest\":\"104.18.10.118\",\"dest_port\":443,\"enforced\":true,\"stage\":\"SNI\",\"sni_hostname\":\"cloudflare-ech.com\",\"decided_by\":\"1b513efd-dcb0-4bb5-8ea7-a43b482cad7a\",\"proto\":\"TCP\",\"session_start\":1796061672165851922,\"session_stage\":\"start\",\"session_id\":\"52e4c272-6a9c-406f-88e2-414b7f4e5ef9\",\"client_versions\":[\"0x0a0a\",\"0x0304\",\"0x0303\"],\"client_ciphers\":[\"0x1301\",\"0x1302\",\"0x1303\"],\"client_key_share_groups\":[\"0x11ec\",\"0x001d\"],\"client_supported_groups\":[\"0x11ec\",\"0x001d\",\"0x0017\"],\"client_signature_algorithms\":[\"0x0403\",\"0x0804\"],\"client_alpns\":[\"h2\",\"http/1.1\"],\"client_sni\":\"cloudflare-ech.com\",\"client_ja4_fingerprint\":\"t13d1516h2_8daaf6152771_e5627efa2ab1\",\"client_ech_present\":true,\"timestamp\":1796061672}",
+  "requests": [
+    {
+      "auth_scheme": "",
+      "content_type": "application/json",
+      "events": [
+        {
+          "@timestamp": "YYYY-11-30T18:01:12.000Z",
+          "DstFqdn": "cloudflare-ech.com",
+          "DstHostname": "cloudflare-ech.com",
+          "DstIpAddr": "104.18.10.118",
+          "DstPortNumber": 443,
+          "DvcAction": "Allow",
+          "DvcHostname": "app-spoke",
+          "DvcOriginalAction": "Permit",
+          "EventCount": 1,
+          "EventEndTime": "YYYY-11-30T18:01:12.000Z",
+          "EventProduct": "Distributed Cloud Firewall",
+          "EventResult": "Success",
+          "EventSchema": "WebSession",
+          "EventSchemaVersion": "0.2.7",
+          "EventSeverity": "Informational",
+          "EventStartTime": "YYYY-11-30T18:01:12.000Z",
+          "EventSubType": "POLICY",
+          "EventType": "HTTPsession",
+          "EventVendor": "Aviatrix",
+          "NetworkProtocol": "TCP",
+          "NetworkRuleName": "1b513efd-dcb0-4bb5-8ea7-a43b482cad7a",
+          "NetworkSessionId": "52e4c272-6a9c-406f-88e2-414b7f4e5ef9",
+          "SrcIpAddr": "10.20.1.60",
+          "SrcPortNumber": 52792,
+          "TimeGenerated": "YYYY-11-30T18:01:12.000Z",
+          "action": "Permit",
+          "aviatrix": {
+            "tls": {
+              "client": {
+                "codes": {
+                  "ciphers": [
+                    "0x1301",
+                    "0x1302",
+                    "0x1303"
+                  ],
+                  "key_share_groups": [
+                    "0x11ec",
+                    "0x001d"
+                  ],
+                  "signature_algorithms": [
+                    "0x0403",
+                    "0x0804"
+                  ],
+                  "supported_groups": [
+                    "0x11ec",
+                    "0x001d",
+                    "0x0017"
+                  ],
+                  "versions": [
+                    "0x0304",
+                    "0x0303"
+                  ]
+                }
+              },
+              "max_version": "TLSv1.3",
+              "offers_legacy": false,
+              "parse_confidence": "high",
+              "posture": "pqc_ready",
+              "pqc": "keyshare",
+              "source": "l7",
+              "weak_cipher": false
+            }
+          },
+          "dst_ip": "104.18.10.118",
+          "dst_port": 443,
+          "enforced": true,
+          "gw_hostname": "app-spoke",
+          "mitm_priority": "LOG_ALERT",
+          "mitm_reason": "POLICY",
+          "mitm_session_id": "52e4c272-6a9c-406f-88e2-414b7f4e5ef9",
+          "mitm_session_stage": "start",
+          "mitm_sni_hostname": "cloudflare-ech.com",
+          "mitm_stage": "SNI",
+          "proto": "TCP",
+          "src_ip": "10.20.1.60",
+          "src_port": 52792,
+          "tags": [
+            "mitm",
+            "tls"
+          ],
+          "tls": {
+            "client": {
+              "alpn": [
+                "h2",
+                "http/1.1"
+              ],
+              "ech_present": true,
+              "ja4": "t13d1516h2_8daaf6152771_e5627efa2ab1",
+              "key_share_groups": [
+                "X25519MLKEM768",
+                "x25519"
+              ],
+              "server_name": "cloudflare-ech.com",
+              "signature_algorithms": [
+                "ecdsa_secp256r1_sha256",
+                "rsa_pss_rsae_sha256"
+              ],
+              "supported_ciphers": [
+                "TLS_AES_128_GCM_SHA256",
+                "TLS_AES_256_GCM_SHA384",
+                "TLS_CHACHA20_POLY1305_SHA256"
+              ],
+              "supported_groups": [
+                "X25519MLKEM768",
+                "x25519",
+                "secp256r1"
+              ],
+              "supported_versions": [
+                "TLSv1.3",
+                "TLSv1.2"
+              ]
+            }
+          },
+          "unix_time": "YYYY-11-30T18:01:12.000Z (epoch)",
+          "uuid": "1b513efd-dcb0-4bb5-8ea7-a43b482cad7a"
+        }
+      ],
+      "path": "/azure/azure-mitm"
+    }
+  ]
+}

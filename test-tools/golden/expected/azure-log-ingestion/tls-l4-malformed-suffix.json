@@ -1,0 +1,78 @@
+{
+  "avx": {
+    "min": "10.2"
+  },
+  "case": "tls-l4-malformed-suffix",
+  "input": "<158>Nov 30 18:01:21 GW-app-spoke-198.51.100.20-sink /usr/local/bin/avx-gw-state-sync 2026/11/30 18:01:21 AviatrixGwMicrosegPacket: POLICY=5f0c2a9e-7d41-4c1b-9a3e-2b8f6d1e4a70 SRC_MAC=02:11:22:33:44:55 DST_MAC=02:66:77:88:99:aa IP_SZ=60 SRC_IP=10.20.1.30 DST_IP=10.30.2.40 PROTO=TCP SRC_PORT=43210 DST_PORT=443 DATA=0x ACT=PERMIT ENFORCED=false SESSION_START=2026-11-30T18:01:21.104512337Z SESSION_ID=9134502218874411211 SESSION_EVENT=3 SESSION_END_REASON=0 SESSION_PKT_CNT=0 SESSION_BYTE_CNT=0 SESSION_DUR=0 EGRESS_PATH=EGRESS_PATH_DEFAULT CLIENT_VERSIONS=[0x0304,0x0303 CLIENT_CIPHERS=[0x1301]",
+  "requests": [
+    {
+      "auth_scheme": "",
+      "content_type": "application/json",
+      "events": [
+        {
+          "@timestamp": "YYYY-11-30T18:01:21.000Z",
+          "DstIpAddr": "10.30.2.40",
+          "DstMacAddr": "02:66:77:88:99:aa",
+          "DstPortNumber": 443,
+          "DvcAction": "Allow",
+          "DvcHostname": "app-spoke",
+          "DvcIpAddr": "198.51.100.20",
+          "DvcOriginalAction": "PERMIT",
+          "EventCount": 1,
+          "EventEndTime": "YYYY-11-30T18:01:21.000Z",
+          "EventOriginalResultDetails": "active",
+          "EventProduct": "Distributed Cloud Firewall",
+          "EventResult": "Success",
+          "EventSchema": "NetworkSession",
+          "EventSchemaVersion": "0.2.7",
+          "EventSeverity": "Informational",
+          "EventStartTime": "YYYY-11-30T18:01:21.000Z",
+          "EventSubType": "TLS",
+          "EventType": "NetworkSession",
+          "EventVendor": "Aviatrix",
+          "NetworkBytes": 0,
+          "NetworkDuration": 0,
+          "NetworkPackets": 0,
+          "NetworkProtocol": "TCP",
+          "NetworkRuleName": "5f0c2a9e-7d41-4c1b-9a3e-2b8f6d1e4a70",
+          "NetworkSessionId": "9134502218874411211",
+          "SrcIpAddr": "10.20.1.30",
+          "SrcMacAddr": "02:11:22:33:44:55",
+          "SrcPortNumber": 43210,
+          "TimeGenerated": "YYYY-11-30T18:01:21.000Z",
+          "action": "PERMIT",
+          "dst_ip": "10.30.2.40",
+          "dst_mac": "02:66:77:88:99:aa",
+          "dst_port": 443,
+          "egress_path": "EGRESS_PATH_DEFAULT",
+          "enforced": false,
+          "gw_hostname": "app-spoke",
+          "gw_ip": "198.51.100.20",
+          "ip_size": "60",
+          "microseg_unparsed_suffix": "CLIENT_VERSIONS=[0x0304,0x0303 CLIENT_CIPHERS=[0x1301]",
+          "proto": "TCP",
+          "session_byte_cnt": "0",
+          "session_dur": "0",
+          "session_end_reason": "0",
+          "session_end_reason_text": "active",
+          "session_event": "3",
+          "session_event_type": "TLS",
+          "session_id": "9134502218874411211",
+          "session_pkt_cnt": "0",
+          "session_start": "YYYY-11-30T18:01:21.104512337Z",
+          "src_ip": "10.20.1.30",
+          "src_mac": "02:11:22:33:44:55",
+          "src_port": 43210,
+          "tags": [
+            "microseg",
+            "ebpf",
+            "_avx_microseg_unknown_fields"
+          ],
+          "unix_time": "YYYY-11-30T18:01:21.000Z (epoch)",
+          "uuid": "5f0c2a9e-7d41-4c1b-9a3e-2b8f6d1e4a70"
+        }
+      ],
+      "path": "/azure/azure-microseg"
+    }
+  ]
+}
