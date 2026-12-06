@@ -3,7 +3,7 @@
     "min": "10.2"
   },
   "case": "tls-l4-real-openssl102-legacy-3des",
-  "input": "<158>Dec  6 22:40:40 GW-aws-prod-apps-198.51.100.52-sink /usr/local/bin/avx-gw-state-sync 2026/12/06 22:40:40 AviatrixGwMicrosegPacket: POLICY=5ee3a4a2-7cb4-48f8-9a45-e72783801515 SRC_MAC=02:ff:d8:a2:eb:19 DST_MAC=02:ff:d2:a8:9b:55 IP_SZ=262 SRC_IP=10.60.10.12 DST_IP=10.60.20.14 PROTO=TCP SRC_PORT=38874 DST_PORT=443 DATA=0x ACT=PERMIT ENFORCED=true SESSION_START=2026-12-06T22:40:40.194113508Z SESSION_ID=17401556579852848642 SESSION_EVENT=3 SESSION_END_REASON=0 SESSION_PKT_CNT=0 SESSION_BYTE_CNT=0 SESSION_DUR=0 EGRESS_PATH=EGRESS_PATH_DEFAULT CLIENT_VERSIONS=[0x0303] CLIENT_CIPHERS=[0xc02c,0xc00a,0xc02b,0xcca9,0xc009,0xc030,0xc014,0xc02f,0xcca8,0xc013,0x009f,0x0039,0x0038,0x006b,0x009e,0xccaa,0x0033,0x0032,0x0067,0x0016,0x0013,0x009d,0x0035,0x003d] CLIENT_SUPPORTED_GROUPS=[0x001d,0x0017,0x0018,0x0019] CLIENT_KEY_SHARE_GROUPS=[] CLIENT_SIGNATURE_ALGORITHMS=[0x0403,0x0503,0x0603,0x0203,0x0804,0x0805,0x0806,0x0401,0x0501,0x0601,0x0201,0x0402,0x0502,0x0602,0x0202] CLIENT_ALPNS=\"\" CLIENT_SNI=\"ledger-api.demo.internal\" CLIENT_HELLO_TRUNCATED=false",
+  "input": "<158>Nov 30 22:40:40 GW-aws-prod-apps-198.51.100.52-sink /usr/local/bin/avx-gw-state-sync 2026/11/30 22:40:40 AviatrixGwMicrosegPacket: POLICY=5ee3a4a2-7cb4-48f8-9a45-e72783801515 SRC_MAC=02:ff:d8:a2:eb:19 DST_MAC=02:ff:d2:a8:9b:55 IP_SZ=262 SRC_IP=10.60.10.12 DST_IP=10.60.20.14 PROTO=TCP SRC_PORT=38874 DST_PORT=443 DATA=0x ACT=PERMIT ENFORCED=true SESSION_START=2026-11-30T22:40:40.194113508Z SESSION_ID=17401556579852848642 SESSION_EVENT=3 SESSION_END_REASON=0 SESSION_PKT_CNT=0 SESSION_BYTE_CNT=0 SESSION_DUR=0 EGRESS_PATH=EGRESS_PATH_DEFAULT CLIENT_VERSIONS=[0x0303] CLIENT_CIPHERS=[0xc02c,0xc00a,0xc02b,0xcca9,0xc009,0xc030,0xc014,0xc02f,0xcca8,0xc013,0x009f,0x0039,0x0038,0x006b,0x009e,0xccaa,0x0033,0x0032,0x0067,0x0016,0x0013,0x009d,0x0035,0x003d] CLIENT_SUPPORTED_GROUPS=[0x001d,0x0017,0x0018,0x0019] CLIENT_KEY_SHARE_GROUPS=[] CLIENT_SIGNATURE_ALGORITHMS=[0x0403,0x0503,0x0603,0x0203,0x0804,0x0805,0x0806,0x0401,0x0501,0x0601,0x0201,0x0402,0x0502,0x0602,0x0202] CLIENT_ALPNS=\"\" CLIENT_SNI=\"ledger-api.demo.internal\" CLIENT_HELLO_TRUNCATED=false",
   "requests": [
     {
       "auth_scheme": "Bearer",
@@ -27,14 +27,14 @@
           "aviatrix.dcf.session_event_type": "TLS",
           "aviatrix.dcf.session_id": "17401556579852848642",
           "aviatrix.dcf.session_pkt_cnt": "0",
-          "aviatrix.dcf.session_start": "<receive time>",
+          "aviatrix.dcf.session_start": "YYYY-11-30T22:40:40.194113508Z",
           "aviatrix.dcf.src_ip": "10.60.10.12",
           "aviatrix.dcf.src_port": 38874,
           "aviatrix.event.type": "DCFPolicyEvent",
           "content": "L4 DCF Allow: 10.60.10.12:38874 -> 10.60.20.14:443 TCP",
           "log.source": "aviatrix",
           "severity": "INFORMATIONAL",
-          "timestamp": "<receive time>"
+          "timestamp": "YYYY-11-30T22:40:40.000Z"
         }
       ],
       "path": "/dynatrace/logs"
